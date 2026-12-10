@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>שאלה חשובה ❤️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&display=swap');
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Rubik', sans-serif;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px 30px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(255, 105, 135, 0.25);
+            max-width: 450px;
+            width: 90%;
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            color: #d6336c;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #555;
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+        }
+
+        .gif-img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            min-height: 55px;
+        }
+
+        button {
+            padding: 12px 32px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.2s;
+        }
+
+        #yesBtn {
+            background-color: #ff477e;
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 71, 126, 0.4);
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.1);
+            background-color: #e03165;
+        }
+
+        #noBtn {
+            background-color: #adb5bd;
+            color: white;
+            position: relative;
+            transition: all 0.15s ease;
+        }
+
+        /* שלב 2: בחירת דייט */
+        .date-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .option-card {
+            background: #fff0f3;
+            border: 2px solid #ffccd5;
+            border-radius: 15px;
+            padding: 15px 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 600;
+            color: #a4133c;
+        }
+
+        .option-card:hover, .option-card.selected {
+            background: #ff477e;
+            color: white;
+            border-color: #ff477e;
+            transform: translateY(-3px);
+        }
+
+        /* שלב 3: תאריך ושעה */
+        .datetime-inputs {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        input[type="date"], input[type="time"] {
+            padding: 12px;
+            border-radius: 12px;
+            border: 2px solid #ffccd5;
+            font-size: 1.1rem;
+            color: #333;
+            outline: none;
+            text-align: center;
+        }
+
+        input:focus {
+            border-color: #ff477e;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .final-msg {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: #d6336c;
+            line-height: 1.6;
+            background: #fff0f3;
+            padding: 20px;
+            border-radius: 15px;
+            border: 2px dashed #ff477e;
+        }
+
+        .copy-btn {
+            margin-top: 20px;
+            background-color: #25D366;
+            color: white;
+            font-size: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- מסך 1: השאלה -->
+    <div class="container" id="step1">
+        <img class="gif-img" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbXN5Zm14Z2Z6b2E2bW15Z2Z6b2E2bW15Z2Z6b2E2bW15Z2Z6/cLS1cfxvGOPVpf9g3y/giphy.gif" alt="חמוד">
+        <h1>האם תצאי איתי לדייט? 🥺❤️</h1>
+        <p>תחשבי טוב לפני שאת עונה...</p>
+        <div class="buttons">
+            <button id="yesBtn">כן! 😍</button>
+            <button id="noBtn">לא 🙄</button>
+        </div>
+    </div>
+
+    <!-- מסך 2: בחירת סוג הדייט -->
+    <div class="container hidden" id="step2">
+        <h1>יש!! ידעתי שתגידי כן! 🥰</h1>
+        <p>איזה דייט בא לך שנעשה?</p>
+        <div class="date-options">
+            <div class="option-card" onclick="selectDate('מסעדה שווה 🍝')">מסעדה שווה 🍝</div>
+            <div class="option-card" onclick="selectDate('סרט ופופקורן 🍿')">סרט ופופקורן 🍿</div>
+            <div class="option-card" onclick="selectDate('פיקניק בשקיעה 🌅')">פיקניק בשקיעה 🌅</div>
+            <div class="option-card" onclick="selectDate('ערב קוקטיילים 🍸')">ערב קוקטיילים 🍸</div>
+            <div class="option-card" onclick="selectDate('הפתעה שלך 🎁')">הפתעה שלך 🎁</div>
+            <div class="option-card" onclick="selectDate('גלידה וטיול 🍦')">גלידה וטיול 🍦</div>
+        </div>
+    </div>
+
+    <!-- מסך 3: בחירת תאריך ושעה -->
+    <div class="container hidden" id="step3">
+        <h1>בחירה מעולה! ✨</h1>
+        <p>מתי הכי נוח לך?</p>
+        <div class="datetime-inputs">
+            <input type="date" id="dateInput" required>
+            <input type="time" id="timeInput" required>
+        </div>
+        <button id="confirmBtn" style="background-color: #ff477e; color: white;">אישור 💖</button>
+    </div>
+
+    <!-- מסך 4: הודעה סופית -->
+    <div class="container hidden" id="step4">
+        <img class="gif-img" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpueG56b2E2bW15Z2Z6b2E2bW15Z2Z6b2E2bW15Z2Z6/T86i6yDyOYz7J6dPhf/giphy.gif" alt="חגיגה">
+        <div class="final-msg" id="finalText"></div>
+        <button class="copy-btn" onclick="copyToClipboard()">העתקי ושלחי לי בוואטסאפ 📲</button>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        let selectedDateType = '';
+
+        // פונקציה שמזיזה את כפתור ה"לא"
+        function moveButton() {
+            // גבולות המסך כדי שהכפתור לא יברח החוצה לגמרי
+            const maxX = window.innerWidth - noBtn.offsetWidth - 30;
+            const maxY = window.innerHeight - noBtn.offsetHeight - 30;
+
+            const randomX = Math.max(15, Math.floor(Math.random() * maxX));
+            const randomY = Math.max(15, Math.floor(Math.random() * maxY));
+
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+
+        // בריחה במחשב (מעבר עכבר) ובטלפון (נגיעה)
+        noBtn.addEventListener('mouseover', moveButton);
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault(); // מונע לחיצה בטלפון
+            moveButton();
+        });
+
+        // מעבר לשלב 2 בלחיצה על כן
+        yesBtn.addEventListener('click', () => {
+            document.getElementById('step1').classList.add('hidden');
+            document.getElementById('step2').classList.remove('hidden');
+        });
+
+        // בחירת סוג הדייט ומעבר לשלב 3
+        function selectDate(type) {
+            selectedDateType = type;
+            document.getElementById('step2').classList.add('hidden');
+            document.getElementById('step3').classList.remove('hidden');
+        }
+
+        // אישור תאריך ושעה ומעבר להודעה הסופית
+        document.getElementById('confirmBtn').addEventListener('click', () => {
+            const rawDate = document.getElementById('dateInput').value;
+            const time = document.getElementById('timeInput').value;
+
+            if (!rawDate || !time) {
+                alert('אל תשכחי לבחור תאריך ושעה! 😊');
+                return;
+            }
+
+            // המרת התאריך לפורמט ישראלי (יום/חודש/שנה)
+            const [year, month, day] = rawDate.split('-');
+            const formattedDate = `${day}/${month}/${year}`;
+
+            const message = `נתראה בדייט של ${selectedDateType} בתאריך ${formattedDate} בשעה ${time} ❤️`;
+            
+            document.getElementById('finalText').innerText = message;
+            document.getElementById('step3').classList.add('hidden');
+            document.getElementById('step4').classList.remove('hidden');
+        });
+
+        // העתקת ההודעה ללוח
+        function copyToClipboard() {
+            const text = document.getElementById('finalText').innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                alert('ההודעה הועתקה! עכשיו תדביקי אותה בוואטסאפ שלי 😉');
+            });
+        }
+    </script>
+</body>
+</html>
